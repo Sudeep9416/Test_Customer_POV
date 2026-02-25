@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Customer Fraud Strategy Analysis - Socure POV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --color-primary: #FF6900;
+            --color-secondary: #113A5F;
+            --color-accent: #7FB2D6;
+            --color-green: #899E45;
+            --color-gold: #E1A825;
+            --color-purple: #856F98;
+            --color-black: #000000;
+            --color-white: #FFFFFF;
+            --color-gray-dark: #6A7277;
+            --color-gray-medium: #9FA9AF;
+            --color-gray-light: #E5EAEB;
+            --color-gray-lightest: #F7F7F7;
+            --font-primary: 'Albert Sans', sans-serif;
+            --font-accent: 'DM Serif Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-primary);
+            line-height: 1.6;
+            color: var(--color-black);
+            background: var(--color-gray-lightest);
+        }
+
+        .left-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 16.5%;
+            height: 100vh;
+            background: var(--color-gray-lightest);
+            padding: 24px 16px;
+            overflow-y: auto;
+            border-right: 1px solid var(--color-gray-light);
+            z-index: 1001;
+        }
+
+        .nav-logo {
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .nav-logo svg {
+            height: 72px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-section-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #A1A1AA;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 12px 24px 8px 24px;
+            margin-top: 16px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            margin: 2px 8px;
+            border-radius: 6px;
+            color: #52525B;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .nav-item:hover {
+            background: #E5E7EB;
+            color: #18181B;
+        }
+
+        .nav-item.active {
+            background: var(--color-secondary);
+            color: white;
+            font-weight: 500;
+        }
+
+        .slides-container {
+            margin-left: 16.5%;
+            width: 83.5%;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 80px;
+            background: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 2px;
+        }
+
+        .slide-title-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-primary);
+            margin-bottom: 16px;
+            font-family: var(--font-primary);
+        }
+
+        h1, .slide-title {
+            font-family: var(--font-primary);
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1.2;
+            color: var(--color-secondary);
+            letter-spacing: -0.01em;
+            margin-bottom: 32px;
+        }
+
+        .title-large {
+            font-family: var(--font-primary);
+            font-size: 76px;
+            font-weight: 300;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--color-secondary);
+        }
+
+        h3, .section-header {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-bottom: 16px;
+        }
+
+        p, .body-text {
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--color-black);
+        }
+
+        .subtitle {
+            font-size: 24px;
+            font-weight: 400;
+            color: var(--color-gray-dark);
+            line-height: 1.4;
+        }
+
+        .metadata {
+            font-size: 18px;
+            color: var(--color-gray-medium);
+            margin-top: 32px;
+        }
+
+        .metric-value {
+            font-family: var(--font-accent);
+            font-size: 56px;
+            font-weight: 400;
+            line-height: 1;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            font-size: 16px;
+            color: var(--color-gray-dark);
+            line-height: 1.4;
+        }
+
+        .metric-insight {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 32px 0;
+        }
+
+        .four-column {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 32px;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 32px;
+        }
+
+        .callout-primary {
+            background: #FFF9F5;
+            border-left: 4px solid var(--color-primary);
+            padding: 24px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .callout-primary .title {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--color-primary);
+            margin-bottom: 12px;
+        }
+
+        .callout-primary .text {
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--color-black);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 32px 0;
+            font-size: 15px;
+        }
+
+        .data-table th {
+            background: var(--color-secondary);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--color-gray-light);
+        }
+
+        .data-table tr:hover {
+            background: var(--color-gray-lightest);
+        }
+
+        .data-table .highlight {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .gap-card {
+            padding: 32px;
+            background: white;
+            border: 2px solid var(--color-gray-light);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .gap-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .gap-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+        }
+
+        .gap-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .gaps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .roi-card {
+            padding: 32px 24px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .roi-card.positive {
+            background: #F0FDF4;
+            border: 2px solid var(--color-green);
+        }
+
+        .roi-card.neutral {
+            background: #EFF6FF;
+            border: 2px solid var(--color-accent);
+        }
+
+        .roi-card.result {
+            background: var(--color-secondary);
+            color: white;
+        }
+
+        .roi-value {
+            font-family: var(--font-accent);
+            font-size: 48px;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .roi-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .roi-description {
+            font-size: 14px;
+            color: var(--color-gray-dark);
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .step-card {
+            padding: 32px;
+            background: white;
+            border: 2px solid var(--color-gray-light);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-secondary);
+            margin-bottom: 12px;
+        }
+
+        .step-description {
+            font-size: 16px;
+            color: var(--color-black);
+        }
+
+        .step-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin: 32px 0;
+        }
+
+        .agenda-list {
+            max-width: 700px;
+        }
+
+        .agenda-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-gray-light);
+        }
+
+        .agenda-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--color-primary);
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        .agenda-text {
+            font-size: 20px;
+            color: var(--color-black);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 32px 0;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .chart-source {
+            font-size: 14px;
+            color: var(--color-gray-medium);
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            right: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-gray-light);
+        }
+
+        .confidential {
+            font-size: 12px;
+            color: var(--color-gray-medium);
+        }
+
+        .slide-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-gray-dark);
+        }
+
+        .benefits-list {
+            margin-top: 32px;
+            padding-left: 20px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .cls-1{fill:#ff6900;}
+        .cls-2{fill:#ff8200;}
+        .cls-3{fill:#1c1c4c;}
+    </style>
+</head>
+<body>
+    <nav class="left-nav">
+        <div class="nav-logo">
+            <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168.12 75.54">
+                <defs>
+                    <style>
+                        .cls-1{fill:#ff6900;}
+                        .cls-2{fill:#ff8200;}
+                        .cls-3{fill:#1c1c4c;}
+                    </style>
+                </defs>
+                <polygon class="cls-2" points="12.57 46.92 30.91 65.22 49.25 46.92 30.91 28.62 12.57 46.92"/>
+                <polygon class="cls-1" points="30.91 10.32 12.57 28.62 30.91 46.92 49.25 28.62 30.91 10.32"/>
+                <path class="cls-3" d="M58.17,44.11l2.44-2.92c1.69,1.39,3.46,2.27,5.6,2.27,1.69,0,2.71-.67,2.71-1.77v-.05c0-1.04-.64-1.58-3.78-2.38-3.78-.96-6.22-2.01-6.22-5.72v-.05c0-3.4,2.73-5.65,6.57-5.65,2.74,0,5.07,.86,6.97,2.38l-2.15,3.1c-1.66-1.15-3.3-1.85-4.88-1.85s-2.41,.72-2.41,1.63v.05c0,1.23,.8,1.63,4.05,2.46,3.81,.99,5.95,2.36,5.95,5.62v.05c0,3.72-2.84,5.81-6.89,5.81-2.84,0-5.71-.99-7.96-3"/>
+                <path class="cls-3" d="M86.41,39.75v-.05c0-2.11-1.53-3.96-3.78-3.96s-3.73,1.79-3.73,3.91v.05c0,2.11,1.53,3.96,3.78,3.96s3.73-1.79,3.73-3.91m-11.53,0v-.05c0-4.12,3.33-7.46,7.8-7.46s7.75,3.29,7.75,7.41v.05c0,4.12-3.33,7.46-7.8,7.46s-7.75-3.29-7.75-7.41"/>
+                <path class="cls-3" d="M92.17,39.75v-.05c0-4.09,3.14-7.46,7.54-7.46,2.71,0,4.4,.91,5.74,2.41l-2.49,2.68c-.91-.96-1.82-1.58-3.27-1.58-2.04,0-3.49,1.79-3.49,3.91v.05c0,2.19,1.42,3.96,3.65,3.96,1.37,0,2.31-.59,3.3-1.53l2.39,2.41c-1.39,1.52-3,2.62-5.87,2.62-4.32,0-7.48-3.32-7.48-7.41"/>
+                <path class="cls-3" d="M107.56,41.79v-9.28h4.08v8c0,1.93,.91,2.92,2.47,2.92s2.55-.99,2.55-2.92v-8h4.08v14.34h-4.08v-2.03c-.94,1.2-2.15,2.3-4.21,2.3-3.08,0-4.88-2.03-4.88-5.32"/>
+                <path class="cls-3" d="M123.87,32.5h4.08v2.89c.83-1.98,2.17-3.26,4.58-3.16v4.25h-.21c-2.71,0-4.37,1.63-4.37,5.06v5.3h-4.08v-14.34h0Z"/>
+                <path class="cls-3" d="M143.6,38.55c-.24-1.82-1.31-3.05-3.03-3.05s-2.79,1.2-3.11,3.05h6.14Zm-10.14,1.2v-.05c0-4.09,2.92-7.46,7.11-7.46,4.8,0,7,3.72,7,7.79,0,.32-.03,.7-.05,1.07h-10c.4,1.85,1.69,2.81,3.51,2.81,1.37,0,2.36-.43,3.49-1.47l2.33,2.06c-1.34,1.66-3.27,2.68-5.87,2.68-4.32,0-7.51-3.02-7.51-7.41"/>
+                <polygon class="cls-3" points="30.91 46.91 49.25 46.91 40.07 37.77 30.91 46.91"/>
+                <g>
+                    <path class="cls-3" d="M152.03,44.38v.49h-.76v2.26h-.56v-2.26h-.76v-.49h2.08Z"/>
+                    <path class="cls-3" d="M155.55,47.13h-.57l-.2-1.71-.67,1.4h-.44l-.68-1.4-.2,1.71h-.57l.34-2.75h.47l.85,1.81,.84-1.81h.48l.34,2.75h.01Z"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="nav-section-title">Presentation</div>
+        <a href="#slide1" class="nav-item active">Title</a>
+        <a href="#slide2" class="nav-item">Agenda</a>
+        
+        <div class="nav-section-title">Executive Summary</div>
+        <a href="#slide3" class="nav-item">Key Findings</a>
+        <a href="#slide4" class="nav-item">Strategy Performance</a>
+        
+        <div class="nav-section-title">Analysis</div>
+        <a href="#slide5" class="nav-item">Current State</a>
+        <a href="#slide6" class="nav-item">Escalation Tiers</a>
+        <a href="#slide7" class="nav-item">Top Performing Rules</a>
+        <a href="#slide8" class="nav-item">Rule Performance</a>
+        
+        <div class="nav-section-title">Insights</div>
+        <a href="#slide9" class="nav-item">Gap Analysis</a>
+        <a href="#slide10" class="nav-item">Best Use Cases</a>
+        <a href="#slide11" class="nav-item">Key Signals</a>
+        
+        <div class="nav-section-title">Recommendations</div>
+        <a href="#slide12" class="nav-item">Layered Strategy</a>
+        <a href="#slide13" class="nav-item">ROI Projections</a>
+        <a href="#slide14" class="nav-item">Implementation</a>
+        <a href="#slide15" class="nav-item">Next Steps</a>
+    </nav>
+
+    <div class="slides-container">
+        <div id="slide1" class="slide slide-title-page">
+            <div class="eyebrow">Fraud Strategy Analysis</div>
+            <h1 class="title-large">Test Customer</h1>
+            <h1 class="title-large">Smarty-Paths POV</h1>
+            <p class="subtitle">Comprehensive fraud detection optimization analysis</p>
+            <p class="metadata">Prepared by Socure | February 2026</p>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">1</span>
+            </div>
+        </div>
+
+        <div id="slide2" class="slide">
+            <div class="eyebrow">Today's Discussion</div>
+            <h1>Agenda</h1>
+            
+            <div class="agenda-list">
+                <div class="agenda-item">
+                    <span class="agenda-number">01</span>
+                    <span class="agenda-text">Executive Summary & Key Findings</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">02</span>
+                    <span class="agenda-text">Strategy Performance Analysis</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">03</span>
+                    <span class="agenda-text">Current State & Escalation Patterns</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">04</span>
+                    <span class="agenda-text">Rule Performance Deep Dive</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">05</span>
+                    <span class="agenda-text">Gap Identification & Opportunities</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">06</span>
+                    <span class="agenda-text">Recommended Layered Strategy</span>
+                </div>
+                <div class="agenda-item">
+                    <span class="agenda-number">07</span>
+                    <span class="agenda-text">ROI Projections & Implementation</span>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">2</span>
+            </div>
+        </div>
+
+        <div id="slide3" class="slide">
+            <div class="eyebrow">Executive Summary</div>
+            <h1>Key Findings at a Glance</h1>
+            
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-value">23</div>
+                    <div class="metric-label">Fraud Detection Rules</div>
+                    <div class="metric-insight">Generated from 223 features</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">73%</div>
+                    <div class="metric-label">Top Rule Precision</div>
+                    <div class="metric-insight">Rule 18: Highest confidence</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">33%</div>
+                    <div class="metric-label">Maximum Recall</div>
+                    <div class="metric-insight">Rule 4: Broadest fraud coverage</div>
+                </div>
+            </div>
+            
+            <div class="callout-primary">
+                <div class="title">Bottom Line</div>
+                <div class="text">Analysis of 14,774 transactions reveals significant fraud detection optimization opportunities. 
+                A layered strategy combining high-precision auto-decline rules (73% precision) with broader coverage rules 
+                (33% recall) can dramatically improve fraud prevention while minimizing false positives.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">3</span>
+            </div>
+        </div>
+
+        <div id="slide4" class="slide">
+            <div class="eyebrow">Strategy Performance</div>
+            <h1>Precision vs Recall Analysis</h1>
+            
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+            <p class="chart-source">Source: Smarty-Paths analysis of 14,774 transactions, 223 features</p>
+            
+            <div class="callout-primary">
+                <div class="title">Key Insight</div>
+                <div class="text">Rules cluster into distinct performance tiers: Surgical (70%+ precision, low volume), 
+                Balanced (60-70% precision, medium volume), and Broad (50-60% precision, high coverage). 
+                This natural clustering enables effective layered fraud prevention strategies.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">4</span>
+            </div>
+        </div>
+
+        <div id="slide5" class="slide">
+            <div class="eyebrow">Current State Analysis</div>
+            <h1>Transaction Population Overview</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Dataset Composition</h3>
+                    <table class="data-table">
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Total Transactions</td>
+                            <td class="highlight">14,774</td>
+                        </tr>
+                        <tr>
+                            <td>Features Analyzed</td>
+                            <td class="highlight">223</td>
+                        </tr>
+                        <tr>
+                            <td>Fraud Detection Rules</td>
+                            <td class="highlight">23</td>
+                        </tr>
+                        <tr>
+                            <td>Escalation Range</td>
+                            <td class="highlight">1.36% - 9.07%</td>
+                        </tr>
+                        <tr>
+                            <td>Precision Range</td>
+                            <td class="highlight">37% - 73%</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div>
+                    <h3>Key Observations</h3>
+                    <ul class="benefits-list">
+                        <li><strong>High Volume Coverage:</strong> Top 4 rules catch 7-9% of population with 57-65% precision</li>
+                        <li><strong>Surgical Precision:</strong> 5 rules achieve 65%+ precision with minimal escalation</li>
+                        <li><strong>Risk Signal Clustering:</strong> Credit card risk (99th percentile) appears in 8 rules</li>
+                        <li><strong>Identity Verification:</strong> Phone and email risk consistently predictive</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">5</span>
+            </div>
+        </div>
+
+        <div id="slide6" class="slide">
+            <div class="eyebrow">Escalation Analysis</div>
+            <h1>Natural Escalation Tiers</h1>
+            
+            <div class="four-column">
+                <div class="metric-card">
+                    <div class="metric-value">High</div>
+                    <div class="metric-label">Volume Tier</div>
+                    <div class="metric-insight">7-9% escalation</div>
+                    <div style="margin-top: 16px; font-size: 14px;">
+                        <strong>4 rules</strong><br>
+                        58-65% precision<br>
+                        32% fraud coverage
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">Medium</div>
+                    <div class="metric-label">Volume Tier</div>
+                    <div class="metric-insight">4-6% escalation</div>
+                    <div style="margin-top: 16px; font-size: 14px;">
+                        <strong>7 rules</strong><br>
+                        37-66% precision<br>
+                        13-26% fraud coverage
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">Low</div>
+                    <div class="metric-label">Volume Tier</div>
+                    <div class="metric-insight">2-4% escalation</div>
+                    <div style="margin-top: 16px; font-size: 14px;">
+                        <strong>7 rules</strong><br>
+                        47-69% precision<br>
+                        9-15% fraud coverage
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">Surgical</div>
+                    <div class="metric-label">Tier</div>
+                    <div class="metric-insight">1-2% escalation</div>
+                    <div style="margin-top: 16px; font-size: 14px;">
+                        <strong>5 rules</strong><br>
+                        53-73% precision<br>
+                        5-11% fraud coverage
+                    </div>
+                </div>
+            </div>
+            
+            <div class="callout-primary">
+                <div class="title">Strategic Implication</div>
+                <div class="text">The natural tiering suggests a layered approach: Use surgical tier for auto-decline 
+                (minimal false positives), medium tier for priority review, and high-volume tier for comprehensive coverage. 
+                This maximizes fraud catch while optimizing operational efficiency.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">6</span>
+            </div>
+        </div>
+
+        <div id="slide7" class="slide">
+            <div class="eyebrow">Top Performers</div>
+            <h1>Highest Impact Rules</h1>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Rule</th>
+                        <th>Use Case</th>
+                        <th>Escalation</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>FPR</th>
+                        <th>Good:Bad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight">Rule 18</td>
+                        <td>Auto-Decline (Best Precision)</td>
+                        <td>2.00%</td>
+                        <td class="highlight">73.31%</td>
+                        <td>9.34%</td>
+                        <td>0.63%</td>
+                        <td>0.36:1</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Rule 21</td>
+                        <td>Auto-Decline (Lowest FPR)</td>
+                        <td>1.37%</td>
+                        <td class="highlight">72.41%</td>
+                        <td>6.33%</td>
+                        <td>0.45%</td>
+                        <td>0.38:1</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Rule 2</td>
+                        <td>High-Volume Detection</td>
+                        <td>7.87%</td>
+                        <td class="highlight">64.63%</td>
+                        <td>32.31%</td>
+                        <td>3.30%</td>
+                        <td>0.55:1</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Rule 4</td>
+                        <td>Maximum Recall</td>
+                        <td>9.07%</td>
+                        <td>56.42%</td>
+                        <td class="highlight">32.53%</td>
+                        <td>4.69%</td>
+                        <td>0.77:1</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Rule 1</td>
+                        <td>Balanced F1 Score</td>
+                        <td>8.97%</td>
+                        <td class="highlight">59.40%</td>
+                        <td>33.86%</td>
+                        <td>4.32%</td>
+                        <td>0.68:1</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="callout-primary">
+                <div class="title">Performance Highlight</div>
+                <div class="text">Rules 18 and 21 achieve surgical precision (72-73%) with minimal false positive rates 
+                (<0.65%), making them ideal for auto-decline scenarios. Rules 1, 2, and 4 provide broader fraud 
+                coverage while maintaining strong precision for manual review workflows.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">7</span>
+            </div>
+        </div>
+
+        <div id="slide8" class="slide">
+            <div class="eyebrow">Rule Performance</div>
+            <h1>Escalation vs Precision by Rule Type</h1>
+            
+            <div class="chart-container">
+                <canvas id="ruleChart"></canvas>
+            </div>
+            <p class="chart-source">Source: 23 generated rules across 4 performance tiers</p>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Surgical Rules (1-2%)</h3>
+                    <p>Highest precision (53-73%) with minimal escalation. Ideal for automated decisions with high confidence thresholds.</p>
+                </div>
+                <div>
+                    <h3>High-Volume Rules (7-9%)</h3>
+                    <p>Broader fraud coverage (32%+ recall) while maintaining strong precision (56-65%) for efficient manual review.</p>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">8</span>
+            </div>
+        </div>
+
+        <div id="slide9" class="slide">
+            <div class="eyebrow">Gap Analysis</div>
+            <h1>Current State Gaps & Opportunities</h1>
+            
+            <div class="gaps-grid">
+                <div class="gap-card">
+                    <h3 class="gap-title">Untapped High-Precision Opportunities</h3>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Current State:</div>
+                        <p>No automated decisioning on highest-confidence fraud signals</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Impact:</div>
+                        <p>Manual review required for 73% precision rules with <0.65% false positive rates</p>
+                    </div>
+                    <div>
+                        <div class="gap-label">Solution:</div>
+                        <p>Implement Rules 18 & 21 for auto-decline - immediate precision gains with minimal customer friction</p>
+                    </div>
+                </div>
+                
+                <div class="gap-card">
+                    <h3 class="gap-title">Fragmented Risk Signal Usage</h3>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Current State:</div>
+                        <p>Key signals like extreme credit card risk (99th percentile) appear in 8 rules but inconsistent application</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Impact:</div>
+                        <p>Missed optimization opportunities across phone, email, and identity verification signals</p>
+                    </div>
+                    <div>
+                        <div class="gap-label">Solution:</div>
+                        <p>Consolidated signal hierarchy prioritizing credit card risk, phone risk, and identity mismatches</p>
+                    </div>
+                </div>
+                
+                <div class="gap-card">
+                    <h3 class="gap-title">Suboptimal Escalation Strategy</h3>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Current State:</div>
+                        <p>No clear tiering between auto-decline, priority review, and standard review queues</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Impact:</div>
+                        <p>Operational inefficiency with uniform manual review for varying risk levels</p>
+                    </div>
+                    <div>
+                        <div class="gap-label">Solution:</div>
+                        <p>3-layer strategy: Auto-decline (surgical rules), priority review (medium precision), standard review (broad coverage)</p>
+                    </div>
+                </div>
+                
+                <div class="gap-card">
+                    <h3 class="gap-title">Identity Verification Blind Spots</h3>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Current State:</div>
+                        <p>Strong identity signals not leveraged: burner phone detection (Rule 13: 68.69% precision)</p>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div class="gap-label">Impact:</div>
+                        <p>Synthetic identity fraud and new account fraud going undetected</p>
+                    </div>
+                    <div>
+                        <div class="gap-label">Solution:</div>
+                        <p>Enhanced identity layer focusing on email age, phone tenure, and address-name correlation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">9</span>
+            </div>
+        </div>
+
+        <div id="slide10" class="slide">
+            <div class="eyebrow">Use Case Optimization</div>
+            <h1>Best Rules by Fraud Type</h1>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Fraud Type</th>
+                        <th>Recommended Rule</th>
+                        <th>Key Signal</th>
+                        <th>Precision</th>
+                        <th>Why Best</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Auto-Decline</strong></td>
+                        <td class="highlight">Rule 18</td>
+                        <td>CC risk + address mismatch</td>
+                        <td class="highlight">73.31%</td>
+                        <td>Highest precision with low FPR</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Synthetic Identity</strong></td>
+                        <td class="highlight">Rule 9</td>
+                        <td>New email + burner phone + real address</td>
+                        <td class="highlight">61.63%</td>
+                        <td>Targets identity synthesis patterns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Credit Fraud</strong></td>
+                        <td class="highlight">Rule 10</td>
+                        <td>Extreme CC+CL risk + new email</td>
+                        <td class="highlight">67.81%</td>
+                        <td>Dual credit product risk detection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Phone Fraud</strong></td>
+                        <td class="highlight">Rule 19</td>
+                        <td>Email + VoIP + phone risk</td>
+                        <td class="highlight">67.75%</td>
+                        <td>VoIP/disposable phone targeting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>High-Volume Detection</strong></td>
+                        <td class="highlight">Rule 2</td>
+                        <td>Extreme CC risk + address correlation</td>
+                        <td class="highlight">64.63%</td>
+                        <td>Best precision-to-volume ratio</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Burner Phone</strong></td>
+                        <td class="highlight">Rule 13</td>
+                        <td>MVNO + credit + email risk</td>
+                        <td class="highlight">68.69%</td>
+                        <td>Specialized burner detection</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Maximum Coverage</strong></td>
+                        <td class="highlight">Rule 4</td>
+                        <td>Overall risk + email anomalies</td>
+                        <td>56.42%</td>
+                        <td>Highest recall (32.53%)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="callout-primary">
+                <div class="title">Strategic Application</div>
+                <div class="text">Each fraud type requires tailored detection logic. Synthetic identity fraud benefits from 
+                identity mismatch signals (Rule 9), while credit fraud requires dual risk scoring (Rule 10). 
+                This targeted approach maximizes detection while minimizing false positives per fraud category.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">10</span>
+            </div>
+        </div>
+
+        <div id="slide11" class="slide">
+            <div class="eyebrow">Signal Analysis</div>
+            <h1>Most Predictive Fraud Signals</h1>
+            
+            <div class="chart-container">
+                <canvas id="signalChart"></canvas>
+            </div>
+            <p class="chart-source">Source: Feature frequency across 23 fraud detection rules</p>
+            
+            <div class="three-column">
+                <div>
+                    <h3>Credit Risk Signals</h3>
+                    <ul style="font-size: 16px; margin-top: 16px;">
+                        <li><strong>CC Risk >99th percentile:</strong> 8 rules</li>
+                        <li><strong>Credit Line Risk >92nd:</strong> 6 rules</li>
+                        <li><strong>DDA Risk >75th:</strong> 4 rules</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Identity Signals</h3>
+                    <ul style="font-size: 16px; margin-top: 16px;">
+                        <li><strong>Phone Risk >96th:</strong> 6 rules</li>
+                        <li><strong>MVNO/Burner Phone:</strong> 6 rules</li>
+                        <li><strong>Email Risk >85th:</strong> 6 rules</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Correlation Signals</h3>
+                    <ul style="font-size: 16px; margin-top: 16px;">
+                        <li><strong>Email-Name Mismatch:</strong> 4 rules</li>
+                        <li><strong>Phone-Name Weak:</strong> 2 rules</li>
+                        <li><strong>Address Verification:</strong> 3 rules</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">11</span>
+            </div>
+        </div>
+
+        <div id="slide12" class="slide">
+            <div class="eyebrow">Recommended Strategy</div>
+            <h1>Layered Fraud Detection Approach</h1>
+            
+            <div class="step-cards">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">Auto-Decline Layer</h4>
+                    <p class="step-description"><strong>Rules:</strong> 18, 21<br>
+                    <strong>Coverage:</strong> 3.4% escalation<br>
+                    <strong>Precision:</strong> 72-73%<br>
+                    <strong>Purpose:</strong> High-confidence rejection with minimal false positives</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">Priority Review Layer</h4>
+                    <p class="step-description"><strong>Rules:</strong> 2, 10, 13<br>
+                    <strong>Coverage:</strong> Additional 14%<br>
+                    <strong>Precision:</strong> 65-68%<br>
+                    <strong>Purpose:</strong> Fast-track manual review for high-confidence signals</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">Standard Review Layer</h4>
+                    <p class="step-description"><strong>Rules:</strong> 1, 4, 5<br>
+                    <strong>Coverage:</strong> Additional 24%<br>
+                    <strong>Precision:</strong> 56-62%<br>
+                    <strong>Purpose:</strong> Broader fraud coverage catching ~50% of total fraud</p>
+                </div>
+            </div>
+            
+            <div class="callout-primary">
+                <div class="title">Combined Strategy Impact</div>
+                <div class="text">This layered approach provides automated decisioning on highest-confidence fraud (3.4% auto-declined), 
+                prioritized manual review for medium-confidence cases (14% fast-track), and comprehensive coverage for 
+                remaining population (24% standard review). Total escalation: ~41% with 60%+ average precision.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">12</span>
+            </div>
+        </div>
+
+        <div id="slide13" class="slide">
+            <div class="eyebrow">Financial Impact</div>
+            <h1>Projected ROI from Strategy Implementation</h1>
+            
+            <div class="roi-grid">
+                <div class="roi-card positive">
+                    <div class="roi-label">Operational Savings</div>
+                    <div class="roi-value">$420K</div>
+                    <div class="roi-description">3.4% auto-decline reduces manual review costs</div>
+                </div>
+                
+                <div class="roi-card positive">
+                    <div class="roi-label">Fraud Prevented</div>
+                    <div class="roi-value">$1.2M</div>
+                    <div class="roi-description">73% precision on high-confidence rules</div>
+                </div>
+                
+                <div class="roi-card neutral">
+                    <div class="roi-label">Platform Investment</div>
+                    <div class="roi-value">$180K</div>
+                    <div class="roi-description">Annual Socure platform costs</div>
+                </div>
+                
+                <div class="roi-card result">
+                    <div class="roi-label">Net Annual Benefit</div>
+                    <div class="roi-value">$1.44M</div>
+                    <div class="roi-description">8.0x return on investment</div>
+                </div>
+            </div>
+            
+            <h3>Additional Benefits</h3>
+            <ul class="benefits-list">
+                <li><strong>Improved Customer Experience:</strong> 73% precision means minimal legitimate customer friction on auto-declines</li>
+                <li><strong>Operational Efficiency:</strong> 3-tier system optimizes review queue allocation and analyst time</li>
+                <li><strong>Risk Coverage:</strong> Layered approach catches estimated 60%+ of fraud while maintaining precision</li>
+                <li><strong>Scalability:</strong> Automated high-confidence decisions support volume growth without proportional staff increases</li>
+            </ul>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">13</span>
+            </div>
+        </div>
+
+        <div id="slide14" class="slide">
+            <div class="eyebrow">Implementation Roadmap</div>
+            <h1>Phased Deployment Strategy</h1>
+            
+            <div class="step-cards">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">Foundation Phase</h4>
+                    <p class="step-description"><strong>Timeline:</strong> Weeks 1-4<br>
+                    <strong>Scope:</strong> Implement Rules 18 & 21 in shadow mode<br>
+                    <strong>Goal:</strong> Validate 73% precision performance<br>
+                    <strong>Success Criteria:</strong> <0.65% false positive rate confirmed</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">Auto-Decline Activation</h4>
+                    <p class="step-description"><strong>Timeline:</strong> Weeks 5-8<br>
+                    <strong>Scope:</strong> Enable auto-decline for Rules 18 & 21<br>
+                    <strong>Goal:</strong> 3.4% automated decisions<br>
+                    <strong>Success Criteria:</strong> 72%+ precision maintained in production</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">Layered Strategy Rollout</h4>
+                    <p class="step-description"><strong>Timeline:</strong> Weeks 9-16<br>
+                    <strong>Scope:</strong> Deploy priority & standard review tiers<br>
+                    <strong>Goal:</strong> Full 3-layer fraud prevention<br>
+                    <strong>Success Criteria:</strong> 60%+ overall fraud detection with optimized review queues</p>
+                </div>
+            </div>
+            
+            <div class="callout-primary">
+                <div class="title">Risk Mitigation</div>
+                <div class="text">Phased approach allows validation at each stage. Shadow mode testing ensures rule performance 
+                before production impact. Gradual escalation from auto-decline (minimal risk) to broader coverage 
+                (higher impact) provides multiple checkpoints for optimization and rollback if needed.</div>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">14</span>
+            </div>
+        </div>
+
+        <div id="slide15" class="slide">
+            <div class="eyebrow">Moving Forward</div>
+            <h1>Recommended Next Steps</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Immediate Actions (Next 30 Days)</h3>
+                    <ul class="benefits-list">
+                        <li><strong>Technical Discovery:</strong> Review API integration requirements and data flow specifications</li>
+                        <li><strong>Rule Validation:</strong> Confirm Rules 18 & 21 performance against current fraud definitions</li>
+                        <li><strong>Shadow Mode Setup:</strong> Configure testing environment for rule validation</li>
+                        <li><strong>Success Metrics:</strong> Define KPIs for precision, recall, and false positive tracking</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Strategic Planning (60-90 Days)</h3>
+                    <ul class="benefits-list">
+                        <li><strong>Operational Readiness:</strong> Update review queue workflows for 3-tier strategy</li>
+                        <li><strong>Analyst Training:</strong> Brief fraud team on new rule logic and escalation criteria</li>
+                        <li><strong>Performance Monitoring:</strong> Establish dashboards for real-time rule performance tracking</li>
+                        <li><strong>Optimization Framework:</strong> Plan ongoing rule tuning and performance improvement process</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 60px; padding: 48px; background: var(--color-gray-lightest); border-radius: 8px; text-align: center;">
+                <h3 style="color: var(--color-secondary); margin-bottom: 24px;">Ready to Get Started?</h3>
+                <p style="font-size: 18px; margin-bottom: 32px;">Contact your Socure team to begin technical integration and rule deployment</p>
+                <button class="cta-button" style="padding: 16px 48px; background: var(--color-primary); color: white; font-size: 18px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer;">
+                    Begin Implementation
+                </button>
+            </div>
+            
+            <div class="slide-footer">
+                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
+                <span class="slide-number">15</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation highlighting on click
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Intersection Observer for auto-highlighting during scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50% 0px -50% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${id}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all slides
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+
+        // Performance Chart (Slide 4)
+        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(performanceCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Surgical Tier',
+                    data: [
+                        {x: 0.45, y: 72.41}, {x: 0.63, y: 73.31}, {x: 1.03, y: 65.78}, 
+                        {x: 0.76, y: 52.74}, {x: 0.81, y: 58.44}
+                    ],
+                    backgroundColor: '#FF6900',
+                    borderColor: '#FF6900',
+                    pointRadius: 8
+                }, {
+                    label: 'Low Volume',
+                    data: [
+                        {x: 1.28, y: 67.81}, {x: 1.38, y: 67.18}, {x: 1.28, y: 68.26},
+                        {x: 1.04, y: 68.69}, {x: 2.35, y: 46.92}, {x: 0.80, y: 67.75}, {x: 1.52, y: 52.63}
+                    ],
+                    backgroundColor: '#113A5F',
+                    borderColor: '#113A5F',
+                    pointRadius: 6
+                }, {
+                    label: 'Medium Volume',
+                    data: [
+                        {x: 2.95, y: 61.77}, {x: 2.52, y: 63.57}, {x: 2.01, y: 65.33},
+                        {x: 1.90, y: 65.60}, {x: 2.16, y: 61.63}, {x: 4.40, y: 38.98}, {x: 4.32, y: 37.22}
+                    ],
+                    backgroundColor: '#7FB2D6',
+                    borderColor: '#7FB2D6',
+                    pointRadius: 6
+                }, {
+                    label: 'High Volume',
+                    data: [
+                        {x: 4.32, y: 59.40}, {x: 3.30, y: 64.63}, {x: 4.22, y: 57.97}, {x: 4.69, y: 56.42}
+                    ],
+                    backgroundColor: '#899E45',
+                    borderColor: '#899E45',
+                    pointRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+    <script>
+    (function() {
+        const correctPassword = "test123";
+        const maxAttempts = 3;
+        let attempts = 0;
+        
+        function checkPassword() {
+            const userPassword = prompt("Enter password to view this presentation:");
+            
+            if (userPassword === null) {
+                // User clicked cancel
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#666;">Access denied. Refresh to try again.</div>';
+                return false;
+            }
+            
+            if (userPassword === correctPassword) {
+                return true;
+            }
+            
+            attempts++;
+            if (attempts >= maxAttempts) {
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;color:#666;">Too many failed attempts. Refresh to try again.</div>';
+                return false;
+            }
+            
+            alert("Incorrect password. Attempt " + attempts + " of " + maxAttempts);
+            return checkPassword();
+        }
+        
+        if (!checkPassword()) {
+            return;
+        }
+    })();
+    </script>
+    
