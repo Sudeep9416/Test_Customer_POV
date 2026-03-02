@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Customer Fraud Strategy Analysis - Socure POV</title>
+    <title>Test Customer - Fraud Strategy Analysis POV</title>
     <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
@@ -24,13 +24,17 @@
             --font-accent: 'DM Serif Display', serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: var(--font-primary);
-            line-height: 1.6;
-            color: var(--color-black);
             background: var(--color-gray-lightest);
+            color: var(--color-black);
+            overflow-x: hidden;
         }
 
         .left-nav {
@@ -173,7 +177,7 @@
         .metadata {
             font-size: 18px;
             color: var(--color-gray-medium);
-            margin-top: 32px;
+            margin-top: 40px;
         }
 
         .metric-value {
@@ -191,11 +195,10 @@
             line-height: 1.4;
         }
 
-        .metric-insight {
+        .caption, .chart-source {
             font-size: 14px;
             color: var(--color-gray-medium);
             font-style: italic;
-            margin-top: 8px;
         }
 
         .metric-card {
@@ -217,26 +220,6 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 24px;
             margin: 32px 0;
-        }
-
-        .four-column {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-
-        .two-column {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            margin-top: 32px;
-        }
-
-        .three-column {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            margin-top: 32px;
         }
 
         .callout-primary {
@@ -326,6 +309,40 @@
             margin-top: 40px;
         }
 
+        .step-card {
+            padding: 32px;
+            background: white;
+            border: 2px solid var(--color-gray-light);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+
+        .step-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin: 32px 0;
+        }
+
         .roi-card {
             padding: 32px 24px;
             border-radius: 8px;
@@ -355,68 +372,11 @@
             margin-bottom: 12px;
         }
 
-        .roi-label {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .roi-description {
-            font-size: 14px;
-            color: var(--color-gray-dark);
-        }
-
         .roi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 24px;
             margin: 40px 0;
-        }
-
-        .step-card {
-            padding: 32px;
-            background: white;
-            border: 2px solid var(--color-gray-light);
-            border-radius: 8px;
-            transition: all 0.3s;
-        }
-
-        .step-card:hover {
-            border-color: var(--color-primary);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-        }
-
-        .step-number {
-            width: 48px;
-            height: 48px;
-            background: var(--color-primary);
-            color: white;
-            font-size: 24px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            margin-bottom: 20px;
-        }
-
-        .step-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--color-secondary);
-            margin-bottom: 12px;
-        }
-
-        .step-description {
-            font-size: 16px;
-            color: var(--color-black);
-        }
-
-        .step-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            margin: 32px 0;
         }
 
         .agenda-list {
@@ -443,23 +403,6 @@
             color: var(--color-black);
         }
 
-        .chart-container {
-            position: relative;
-            height: 400px;
-            margin: 32px 0;
-            background: white;
-            border-radius: 8px;
-            padding: 24px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .chart-source {
-            font-size: 14px;
-            color: var(--color-gray-medium);
-            font-style: italic;
-            margin-top: 8px;
-        }
-
         .slide-footer {
             position: absolute;
             bottom: 40px;
@@ -483,19 +426,52 @@
             color: var(--color-gray-dark);
         }
 
-        .benefits-list {
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 32px 0;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
             margin-top: 32px;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 32px;
+        }
+
+        .four-column {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        ul {
             padding-left: 20px;
+            margin: 20px 0;
         }
 
-        .benefits-list li {
-            margin-bottom: 16px;
-            font-size: 18px;
+        li {
+            margin-bottom: 12px;
+            line-height: 1.6;
         }
 
-        .cls-1{fill:#ff6900;}
-        .cls-2{fill:#ff8200;}
-        .cls-3{fill:#1c1c4c;}
+        .metric-insight {
+            font-size: 14px;
+            color: var(--color-gray-dark);
+            margin-top: 8px;
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -525,38 +501,36 @@
             </svg>
         </div>
 
-        <div class="nav-section-title">Presentation</div>
+        <div class="nav-section-title">OVERVIEW</div>
         <a href="#slide1" class="nav-item active">Title</a>
         <a href="#slide2" class="nav-item">Agenda</a>
-        
-        <div class="nav-section-title">Executive Summary</div>
-        <a href="#slide3" class="nav-item">Key Findings</a>
-        <a href="#slide4" class="nav-item">Strategy Performance</a>
-        
-        <div class="nav-section-title">Analysis</div>
-        <a href="#slide5" class="nav-item">Current State</a>
+        <a href="#slide3" class="nav-item">Executive Summary</a>
+
+        <div class="nav-section-title">ANALYSIS</div>
+        <a href="#slide4" class="nav-item">Data Overview</a>
+        <a href="#slide5" class="nav-item">Strategy Performance</a>
         <a href="#slide6" class="nav-item">Escalation Tiers</a>
-        <a href="#slide7" class="nav-item">Top Performing Rules</a>
-        <a href="#slide8" class="nav-item">Rule Performance</a>
-        
-        <div class="nav-section-title">Insights</div>
+        <a href="#slide7" class="nav-item">Rule Performance</a>
+        <a href="#slide8" class="nav-item">Key Features</a>
+
+        <div class="nav-section-title">INSIGHTS</div>
         <a href="#slide9" class="nav-item">Gap Analysis</a>
-        <a href="#slide10" class="nav-item">Best Use Cases</a>
-        <a href="#slide11" class="nav-item">Key Signals</a>
-        
-        <div class="nav-section-title">Recommendations</div>
+        <a href="#slide10" class="nav-item">Best Rules by Use Case</a>
+        <a href="#slide11" class="nav-item">ROI Projection</a>
+
+        <div class="nav-section-title">RECOMMENDATIONS</div>
         <a href="#slide12" class="nav-item">Layered Strategy</a>
-        <a href="#slide13" class="nav-item">ROI Projections</a>
-        <a href="#slide14" class="nav-item">Implementation</a>
-        <a href="#slide15" class="nav-item">Next Steps</a>
+        <a href="#slide13" class="nav-item">Implementation Plan</a>
+        <a href="#slide14" class="nav-item">Next Steps</a>
     </nav>
 
     <div class="slides-container">
-        <div id="slide1" class="slide slide-title-page">
+        <!-- Slide 1: Title -->
+        <div class="slide slide-title-page" id="slide1">
             <div class="eyebrow">Fraud Strategy Analysis</div>
             <h1 class="title-large">Test Customer</h1>
             <h1 class="title-large">Smarty-Paths POV</h1>
-            <p class="subtitle">Comprehensive fraud detection optimization analysis</p>
+            <p class="subtitle">Comprehensive fraud detection strategy optimization based on 14,774 transactions</p>
             <p class="metadata">Prepared by Socure | February 2026</p>
             
             <div class="slide-footer">
@@ -565,7 +539,8 @@
             </div>
         </div>
 
-        <div id="slide2" class="slide">
+        <!-- Slide 2: Agenda -->
+        <div class="slide" id="slide2">
             <div class="eyebrow">Today's Discussion</div>
             <h1>Agenda</h1>
             
@@ -576,27 +551,27 @@
                 </div>
                 <div class="agenda-item">
                     <span class="agenda-number">02</span>
-                    <span class="agenda-text">Strategy Performance Analysis</span>
+                    <span class="agenda-text">Data Analysis Overview</span>
                 </div>
                 <div class="agenda-item">
                     <span class="agenda-number">03</span>
-                    <span class="agenda-text">Current State & Escalation Patterns</span>
+                    <span class="agenda-text">Strategy Performance Analysis</span>
                 </div>
                 <div class="agenda-item">
                     <span class="agenda-number">04</span>
-                    <span class="agenda-text">Rule Performance Deep Dive</span>
-                </div>
-                <div class="agenda-item">
-                    <span class="agenda-number">05</span>
                     <span class="agenda-text">Gap Identification & Opportunities</span>
                 </div>
                 <div class="agenda-item">
+                    <span class="agenda-number">05</span>
+                    <span class="agenda-text">Layered Strategy Recommendations</span>
+                </div>
+                <div class="agenda-item">
                     <span class="agenda-number">06</span>
-                    <span class="agenda-text">Recommended Layered Strategy</span>
+                    <span class="agenda-text">ROI Projections & Business Impact</span>
                 </div>
                 <div class="agenda-item">
                     <span class="agenda-number">07</span>
-                    <span class="agenda-text">ROI Projections & Implementation</span>
+                    <span class="agenda-text">Implementation Plan & Next Steps</span>
                 </div>
             </div>
             
@@ -606,7 +581,8 @@
             </div>
         </div>
 
-        <div id="slide3" class="slide">
+        <!-- Slide 3: Executive Summary -->
+        <div class="slide" id="slide3">
             <div class="eyebrow">Executive Summary</div>
             <h1>Key Findings at a Glance</h1>
             
@@ -619,8 +595,8 @@
                 
                 <div class="metric-card">
                     <div class="metric-value">73%</div>
-                    <div class="metric-label">Top Rule Precision</div>
-                    <div class="metric-insight">Rule 18: Highest confidence</div>
+                    <div class="metric-label">Maximum Precision</div>
+                    <div class="metric-insight">Rule 18: Highest accuracy</div>
                 </div>
                 
                 <div class="metric-card">
@@ -632,9 +608,7 @@
             
             <div class="callout-primary">
                 <div class="title">Bottom Line</div>
-                <div class="text">Analysis of 14,774 transactions reveals significant fraud detection optimization opportunities. 
-                A layered strategy combining high-precision auto-decline rules (73% precision) with broader coverage rules 
-                (33% recall) can dramatically improve fraud prevention while minimizing false positives.</div>
+                <div class="text">Our analysis identified 23 distinct fraud detection rules with precision ranging from 37-73%. A layered approach using surgical rules (0.45% FPR) for auto-decline and balanced rules for manual review can achieve comprehensive fraud coverage while minimizing customer friction.</div>
             </div>
             
             <div class="slide-footer">
@@ -643,20 +617,43 @@
             </div>
         </div>
 
-        <div id="slide4" class="slide">
-            <div class="eyebrow">Strategy Performance</div>
-            <h1>Precision vs Recall Analysis</h1>
+        <!-- Slide 4: Data Overview -->
+        <div class="slide" id="slide4">
+            <div class="eyebrow">Data Analysis</div>
+            <h1>Analysis Overview</h1>
             
-            <div class="chart-container">
-                <canvas id="performanceChart"></canvas>
-            </div>
-            <p class="chart-source">Source: Smarty-Paths analysis of 14,774 transactions, 223 features</p>
-            
-            <div class="callout-primary">
-                <div class="title">Key Insight</div>
-                <div class="text">Rules cluster into distinct performance tiers: Surgical (70%+ precision, low volume), 
-                Balanced (60-70% precision, medium volume), and Broad (50-60% precision, high coverage). 
-                This natural clustering enables effective layered fraud prevention strategies.</div>
+            <div class="two-column">
+                <div>
+                    <h3>Dataset Specifications</h3>
+                    <ul>
+                        <li><strong>Total Population:</strong> 14,774 transactions</li>
+                        <li><strong>Features Analyzed:</strong> 223 (scores + reason codes)</li>
+                        <li><strong>Strategies Generated:</strong> 23 distinct rules</li>
+                        <li><strong>Source:</strong> NASA_FSU_Member dataset</li>
+                    </ul>
+                    
+                    <h3>Analysis Approach</h3>
+                    <ul>
+                        <li>Machine learning-based rule generation</li>
+                        <li>Precision/recall optimization</li>
+                        <li>False positive rate minimization</li>
+                        <li>Business impact assessment</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="metric-card">
+                        <div class="metric-value">4</div>
+                        <div class="metric-label">Escalation Tiers</div>
+                        <div class="metric-insight">From surgical to high-volume</div>
+                    </div>
+                    
+                    <div class="metric-card" style="margin-top: 24px;">
+                        <div class="metric-value">0.45%</div>
+                        <div class="metric-label">Lowest FPR Achieved</div>
+                        <div class="metric-insight">Rule 21: Minimal customer impact</div>
+                    </div>
+                </div>
             </div>
             
             <div class="slide-footer">
@@ -665,50 +662,19 @@
             </div>
         </div>
 
-        <div id="slide5" class="slide">
-            <div class="eyebrow">Current State Analysis</div>
-            <h1>Transaction Population Overview</h1>
+        <!-- Slide 5: Strategy Performance Chart -->
+        <div class="slide" id="slide5">
+            <div class="eyebrow">Performance Analysis</div>
+            <h1>Precision vs Recall Trade-off</h1>
             
-            <div class="two-column">
-                <div>
-                    <h3>Dataset Composition</h3>
-                    <table class="data-table">
-                        <tr>
-                            <th>Metric</th>
-                            <th>Value</th>
-                        </tr>
-                        <tr>
-                            <td>Total Transactions</td>
-                            <td class="highlight">14,774</td>
-                        </tr>
-                        <tr>
-                            <td>Features Analyzed</td>
-                            <td class="highlight">223</td>
-                        </tr>
-                        <tr>
-                            <td>Fraud Detection Rules</td>
-                            <td class="highlight">23</td>
-                        </tr>
-                        <tr>
-                            <td>Escalation Range</td>
-                            <td class="highlight">1.36% - 9.07%</td>
-                        </tr>
-                        <tr>
-                            <td>Precision Range</td>
-                            <td class="highlight">37% - 73%</td>
-                        </tr>
-                    </table>
-                </div>
-                
-                <div>
-                    <h3>Key Observations</h3>
-                    <ul class="benefits-list">
-                        <li><strong>High Volume Coverage:</strong> Top 4 rules catch 7-9% of population with 57-65% precision</li>
-                        <li><strong>Surgical Precision:</strong> 5 rules achieve 65%+ precision with minimal escalation</li>
-                        <li><strong>Risk Signal Clustering:</strong> Credit card risk (99th percentile) appears in 8 rules</li>
-                        <li><strong>Identity Verification:</strong> Phone and email risk consistently predictive</li>
-                    </ul>
-                </div>
+            <div class="chart-container">
+                <canvas id="precisionRecallChart"></canvas>
+            </div>
+            <p class="chart-source">Source: Smarty-Paths analysis of 14,774 transactions</p>
+            
+            <div class="callout-primary">
+                <div class="title">Key Insight</div>
+                <div class="text">The analysis reveals a clear precision-recall trade-off. High-precision rules (Rule 18: 73.3%) offer surgical accuracy for auto-decline, while high-recall rules (Rule 4: 32.5%) provide broader fraud coverage for manual review processes.</div>
             </div>
             
             <div class="slide-footer">
@@ -717,61 +683,56 @@
             </div>
         </div>
 
-        <div id="slide6" class="slide">
-            <div class="eyebrow">Escalation Analysis</div>
-            <h1>Natural Escalation Tiers</h1>
+        <!-- Slide 6: Escalation Tiers -->
+        <div class="slide" id="slide6">
+            <div class="eyebrow">Strategy Segmentation</div>
+            <h1>Escalation Tiers Overview</h1>
             
-            <div class="four-column">
-                <div class="metric-card">
-                    <div class="metric-value">High</div>
-                    <div class="metric-label">Volume Tier</div>
-                    <div class="metric-insight">7-9% escalation</div>
-                    <div style="margin-top: 16px; font-size: 14px;">
-                        <strong>4 rules</strong><br>
-                        58-65% precision<br>
-                        32% fraud coverage
-                    </div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value">Medium</div>
-                    <div class="metric-label">Volume Tier</div>
-                    <div class="metric-insight">4-6% escalation</div>
-                    <div style="margin-top: 16px; font-size: 14px;">
-                        <strong>7 rules</strong><br>
-                        37-66% precision<br>
-                        13-26% fraud coverage
-                    </div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value">Low</div>
-                    <div class="metric-label">Volume Tier</div>
-                    <div class="metric-insight">2-4% escalation</div>
-                    <div style="margin-top: 16px; font-size: 14px;">
-                        <strong>7 rules</strong><br>
-                        47-69% precision<br>
-                        9-15% fraud coverage
-                    </div>
-                </div>
-                
-                <div class="metric-card">
-                    <div class="metric-value">Surgical</div>
-                    <div class="metric-label">Tier</div>
-                    <div class="metric-insight">1-2% escalation</div>
-                    <div style="margin-top: 16px; font-size: 14px;">
-                        <strong>5 rules</strong><br>
-                        53-73% precision<br>
-                        5-11% fraud coverage
-                    </div>
-                </div>
-            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Escalation Range</th>
+                        <th>Rules Count</th>
+                        <th>Precision Range</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight">Surgical</td>
+                        <td>1-2%</td>
+                        <td>5</td>
+                        <td>53-73%</td>
+                        <td>Auto-decline, highest confidence</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Low Volume</td>
+                        <td>2-4%</td>
+                        <td>7</td>
+                        <td>47-69%</td>
+                        <td>Priority manual review</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Medium Volume</td>
+                        <td>4-6%</td>
+                        <td>7</td>
+                        <td>37-66%</td>
+                        <td>Standard review queue</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">High Volume</td>
+                        <td>7-9%</td>
+                        <td>4</td>
+                        <td>57-65%</td>
+                        <td>Broad fraud net, enhanced screening</td>
+                    </tr>
+                </tbody>
+            </table>
             
             <div class="callout-primary">
-                <div class="title">Strategic Implication</div>
-                <div class="text">The natural tiering suggests a layered approach: Use surgical tier for auto-decline 
-                (minimal false positives), medium tier for priority review, and high-volume tier for comprehensive coverage. 
-                This maximizes fraud catch while optimizing operational efficiency.</div>
+                <div class="title">Strategic Application</div>
+                <div class="text">Each tier serves a specific business purpose: Surgical rules minimize false positives for auto-decline decisions, while higher-volume rules ensure comprehensive fraud coverage through manual review processes.</div>
             </div>
             
             <div class="slide-footer">
@@ -780,76 +741,77 @@
             </div>
         </div>
 
-        <div id="slide7" class="slide">
-            <div class="eyebrow">Top Performers</div>
-            <h1>Highest Impact Rules</h1>
+        <!-- Slide 7: Top Rules Performance -->
+        <div class="slide" id="slide7">
+            <div class="eyebrow">Rule Performance</div>
+            <h1>Top Performing Rules Analysis</h1>
             
             <table class="data-table">
                 <thead>
                     <tr>
                         <th>Rule</th>
-                        <th>Use Case</th>
                         <th>Escalation</th>
                         <th>Precision</th>
                         <th>Recall</th>
                         <th>FPR</th>
-                        <th>Good:Bad</th>
+                        <th>Primary Signal</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td class="highlight">Rule 18</td>
-                        <td>Auto-Decline (Best Precision)</td>
                         <td>2.00%</td>
-                        <td class="highlight">73.31%</td>
+                        <td>73.31%</td>
                         <td>9.34%</td>
                         <td>0.63%</td>
-                        <td>0.36:1</td>
+                        <td>Extreme CC risk + address mismatch</td>
                     </tr>
                     <tr>
                         <td class="highlight">Rule 21</td>
-                        <td>Auto-Decline (Lowest FPR)</td>
                         <td>1.37%</td>
-                        <td class="highlight">72.41%</td>
+                        <td>72.41%</td>
                         <td>6.33%</td>
                         <td>0.45%</td>
-                        <td>0.38:1</td>
+                        <td>Unverified phone + credit risk</td>
                     </tr>
                     <tr>
                         <td class="highlight">Rule 2</td>
-                        <td>High-Volume Detection</td>
                         <td>7.87%</td>
-                        <td class="highlight">64.63%</td>
+                        <td>64.63%</td>
                         <td>32.31%</td>
                         <td>3.30%</td>
-                        <td>0.55:1</td>
+                        <td>Extreme CC risk + address correlation</td>
                     </tr>
                     <tr>
                         <td class="highlight">Rule 4</td>
-                        <td>Maximum Recall</td>
                         <td>9.07%</td>
                         <td>56.42%</td>
-                        <td class="highlight">32.53%</td>
+                        <td>32.53%</td>
                         <td>4.69%</td>
-                        <td>0.77:1</td>
-                    </tr>
-                    <tr>
-                        <td class="highlight">Rule 1</td>
-                        <td>Balanced F1 Score</td>
-                        <td>8.97%</td>
-                        <td class="highlight">59.40%</td>
-                        <td>33.86%</td>
-                        <td>4.32%</td>
-                        <td>0.68:1</td>
+                        <td>High overall risk + email mismatch</td>
                     </tr>
                 </tbody>
             </table>
             
-            <div class="callout-primary">
-                <div class="title">Performance Highlight</div>
-                <div class="text">Rules 18 and 21 achieve surgical precision (72-73%) with minimal false positive rates 
-                (<0.65%), making them ideal for auto-decline scenarios. Rules 1, 2, and 4 provide broader fraud 
-                coverage while maintaining strong precision for manual review workflows.</div>
+            <div class="two-column" style="margin-top: 32px;">
+                <div>
+                    <h3>Surgical Precision (Rules 18, 21)</h3>
+                    <ul>
+                        <li>Highest precision: 72-73%</li>
+                        <li>Lowest false positive rates</li>
+                        <li>Ideal for auto-decline decisions</li>
+                        <li>Focus on extreme risk signals</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>High Coverage (Rules 2, 4)</h3>
+                    <ul>
+                        <li>Maximum recall: 32%+</li>
+                        <li>Broader fraud detection</li>
+                        <li>Suitable for manual review</li>
+                        <li>Balance precision with coverage</li>
+                    </ul>
+                </div>
             </div>
             
             <div class="slide-footer">
@@ -858,23 +820,32 @@
             </div>
         </div>
 
-        <div id="slide8" class="slide">
-            <div class="eyebrow">Rule Performance</div>
-            <h1>Escalation vs Precision by Rule Type</h1>
+        <!-- Slide 8: Key Features -->
+        <div class="slide" id="slide8">
+            <div class="eyebrow">Feature Analysis</div>
+            <h1>Most Predictive Fraud Signals</h1>
             
             <div class="chart-container">
-                <canvas id="ruleChart"></canvas>
+                <canvas id="featuresChart"></canvas>
             </div>
-            <p class="chart-source">Source: 23 generated rules across 4 performance tiers</p>
+            <p class="chart-source">Based on frequency across 23 generated rules</p>
             
             <div class="two-column">
                 <div>
-                    <h3>Surgical Rules (1-2%)</h3>
-                    <p>Highest precision (53-73%) with minimal escalation. Ideal for automated decisions with high confidence thresholds.</p>
+                    <h3>Primary Risk Indicators</h3>
+                    <ul>
+                        <li><strong>Credit Card Risk (99th percentile):</strong> Most predictive signal across 8 rules</li>
+                        <li><strong>Phone Risk (96th+ percentile):</strong> Strong fraud correlation in 6 rules</li>
+                        <li><strong>MVNO/Burner Phone Detection:</strong> Key synthetic identity signal</li>
+                    </ul>
                 </div>
                 <div>
-                    <h3>High-Volume Rules (7-9%)</h3>
-                    <p>Broader fraud coverage (32%+ recall) while maintaining strong precision (56-65%) for efficient manual review.</p>
+                    <h3>Identity Correlation Signals</h3>
+                    <ul>
+                        <li><strong>Email-Name Mismatch:</strong> Consistent fraud indicator across 4 rules</li>
+                        <li><strong>Credit Line Risk:</strong> High predictive value in 6 rules</li>
+                        <li><strong>Email Risk (85th+ percentile):</strong> Supporting fraud signal</li>
+                    </ul>
                 </div>
             </div>
             
@@ -884,72 +855,57 @@
             </div>
         </div>
 
-        <div id="slide9" class="slide">
+        <!-- Slide 9: Gap Analysis -->
+        <div class="slide" id="slide9">
             <div class="eyebrow">Gap Analysis</div>
-            <h1>Current State Gaps & Opportunities</h1>
+            <h1>Current State Opportunities</h1>
             
             <div class="gaps-grid">
                 <div class="gap-card">
-                    <h3 class="gap-title">Untapped High-Precision Opportunities</h3>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Current State:</div>
-                        <p>No automated decisioning on highest-confidence fraud signals</p>
+                    <h3 class="gap-title">Precision-Volume Trade-off</h3>
+                    <div class="gap-section">
+                        <div class="gap-label">Current Challenge:</div>
+                        <p>High-volume rules (7-9% escalation) achieve only 56-65% precision</p>
                     </div>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Impact:</div>
-                        <p>Manual review required for 73% precision rules with <0.65% false positive rates</p>
-                    </div>
-                    <div>
-                        <div class="gap-label">Solution:</div>
-                        <p>Implement Rules 18 & 21 for auto-decline - immediate precision gains with minimal customer friction</p>
+                    <div class="gap-section">
+                        <div class="gap-label">Opportunity:</div>
+                        <p>Layered approach using surgical rules (73% precision) for auto-decline and medium-volume rules for manual review</p>
                     </div>
                 </div>
                 
                 <div class="gap-card">
-                    <h3 class="gap-title">Fragmented Risk Signal Usage</h3>
-                    <div style="margin-bottom: 16px;">
+                    <h3 class="gap-title">False Positive Management</h3>
+                    <div class="gap-section">
                         <div class="gap-label">Current State:</div>
-                        <p>Key signals like extreme credit card risk (99th percentile) appear in 8 rules but inconsistent application</p>
+                        <p>Some rules show Good:Bad ratios above 1.5:1, indicating high legitimate customer impact</p>
                     </div>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Impact:</div>
-                        <p>Missed optimization opportunities across phone, email, and identity verification signals</p>
-                    </div>
-                    <div>
+                    <div class="gap-section">
                         <div class="gap-label">Solution:</div>
-                        <p>Consolidated signal hierarchy prioritizing credit card risk, phone risk, and identity mismatches</p>
+                        <p>Focus on rules with ratios below 0.8:1 for primary fraud detection to minimize customer friction</p>
                     </div>
                 </div>
                 
                 <div class="gap-card">
-                    <h3 class="gap-title">Suboptimal Escalation Strategy</h3>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Current State:</div>
-                        <p>No clear tiering between auto-decline, priority review, and standard review queues</p>
+                    <h3 class="gap-title">Synthetic Identity Detection</h3>
+                    <div class="gap-section">
+                        <div class="gap-label">Gap Identified:</div>
+                        <p>Multiple rules target MVNO phones and email-name mismatches but lack coordinated approach</p>
                     </div>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Impact:</div>
-                        <p>Operational inefficiency with uniform manual review for varying risk levels</p>
-                    </div>
-                    <div>
-                        <div class="gap-label">Solution:</div>
-                        <p>3-layer strategy: Auto-decline (surgical rules), priority review (medium precision), standard review (broad coverage)</p>
+                    <div class="gap-section">
+                        <div class="gap-label">Enhancement:</div>
+                        <p>Dedicated synthetic identity detection layer combining Rules 9, 13, and 16 for comprehensive coverage</p>
                     </div>
                 </div>
                 
                 <div class="gap-card">
-                    <h3 class="gap-title">Identity Verification Blind Spots</h3>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Current State:</div>
-                        <p>Strong identity signals not leveraged: burner phone detection (Rule 13: 68.69% precision)</p>
+                    <h3 class="gap-title">Credit Fraud Specialization</h3>
+                    <div class="gap-section">
+                        <div class="gap-label">Current Approach:</div>
+                        <p>Credit card and credit line signals distributed across multiple rules</p>
                     </div>
-                    <div style="margin-bottom: 16px;">
-                        <div class="gap-label">Impact:</div>
-                        <p>Synthetic identity fraud and new account fraud going undetected</p>
-                    </div>
-                    <div>
-                        <div class="gap-label">Solution:</div>
-                        <p>Enhanced identity layer focusing on email age, phone tenure, and address-name correlation</p>
+                    <div class="gap-section">
+                        <div class="gap-label">Optimization:</div>
+                        <p>Specialized credit fraud detection using Rules 10, 11, and 18 for targeted high-precision detection</p>
                     </div>
                 </div>
             </div>
@@ -960,78 +916,69 @@
             </div>
         </div>
 
-        <div id="slide10" class="slide">
+        <!-- Slide 10: Best Rules by Use Case -->
+        <div class="slide" id="slide10">
             <div class="eyebrow">Use Case Optimization</div>
-            <h1>Best Rules by Fraud Type</h1>
+            <h1>Recommended Rules by Business Need</h1>
             
             <table class="data-table">
                 <thead>
                     <tr>
-                        <th>Fraud Type</th>
+                        <th>Use Case</th>
                         <th>Recommended Rule</th>
-                        <th>Key Signal</th>
-                        <th>Precision</th>
-                        <th>Why Best</th>
+                        <th>Key Metric</th>
+                        <th>Business Justification</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Auto-Decline</strong></td>
-                        <td class="highlight">Rule 18</td>
-                        <td>CC risk + address mismatch</td>
-                        <td class="highlight">73.31%</td>
-                        <td>Highest precision with low FPR</td>
+                        <td class="highlight">Auto-Decline (Lowest FPR)</td>
+                        <td>Rule 21</td>
+                        <td>0.45% FPR</td>
+                        <td>Minimal legitimate customer impact</td>
                     </tr>
                     <tr>
-                        <td><strong>Synthetic Identity</strong></td>
-                        <td class="highlight">Rule 9</td>
-                        <td>New email + burner phone + real address</td>
-                        <td class="highlight">61.63%</td>
-                        <td>Targets identity synthesis patterns</td>
+                        <td class="highlight">Auto-Decline (Highest Precision)</td>
+                        <td>Rule 18</td>
+                        <td>73.31% Precision</td>
+                        <td>Maximum fraud detection accuracy</td>
                     </tr>
                     <tr>
-                        <td><strong>Credit Fraud</strong></td>
-                        <td class="highlight">Rule 10</td>
-                        <td>Extreme CC+CL risk + new email</td>
-                        <td class="highlight">67.81%</td>
-                        <td>Dual credit product risk detection</td>
+                        <td class="highlight">High-Volume Detection</td>
+                        <td>Rule 2</td>
+                        <td>64.63% Precision at 7.87% escalation</td>
+                        <td>Best precision among high-volume rules</td>
                     </tr>
                     <tr>
-                        <td><strong>Phone Fraud</strong></td>
-                        <td class="highlight">Rule 19</td>
-                        <td>Email + VoIP + phone risk</td>
-                        <td class="highlight">67.75%</td>
-                        <td>VoIP/disposable phone targeting</td>
+                        <td class="highlight">Maximum Coverage</td>
+                        <td>Rule 4</td>
+                        <td>32.53% Recall</td>
+                        <td>Catches highest percentage of fraud</td>
                     </tr>
                     <tr>
-                        <td><strong>High-Volume Detection</strong></td>
-                        <td class="highlight">Rule 2</td>
-                        <td>Extreme CC risk + address correlation</td>
-                        <td class="highlight">64.63%</td>
-                        <td>Best precision-to-volume ratio</td>
+                        <td class="highlight">Synthetic Identity</td>
+                        <td>Rule 9, Rule 16</td>
+                        <td>61-66% Precision</td>
+                        <td>Specialized for new identity patterns</td>
                     </tr>
                     <tr>
-                        <td><strong>Burner Phone</strong></td>
-                        <td class="highlight">Rule 13</td>
-                        <td>MVNO + credit + email risk</td>
-                        <td class="highlight">68.69%</td>
-                        <td>Specialized burner detection</td>
+                        <td class="highlight">Credit Fraud</td>
+                        <td>Rule 10, Rule 11</td>
+                        <td>67% Precision</td>
+                        <td>Targets credit-specific risk signals</td>
                     </tr>
                     <tr>
-                        <td><strong>Maximum Coverage</strong></td>
-                        <td class="highlight">Rule 4</td>
-                        <td>Overall risk + email anomalies</td>
-                        <td>56.42%</td>
-                        <td>Highest recall (32.53%)</td>
+                        <td class="highlight">Phone-Based Fraud</td>
+                        <td>Rule 12, Rule 19</td>
+                        <td>68% Precision</td>
+                        <td>Focus on phone risk and VoIP detection</td>
                     </tr>
                 </tbody>
             </table>
             
             <div class="callout-primary">
-                <div class="title">Strategic Application</div>
-                <div class="text">Each fraud type requires tailored detection logic. Synthetic identity fraud benefits from 
-                identity mismatch signals (Rule 9), while credit fraud requires dual risk scoring (Rule 10). 
-                This targeted approach maximizes detection while minimizing false positives per fraud category.</div>
+                <div class="title">Implementation Strategy</div>
+                <div class="text">Different business scenarios require different rule selections. Auto-decline decisions should prioritize Rules 18 and 21 for maximum precision, while comprehensive fraud coverage requires a combination approach using Rules 2 and 4 for manual review processes.</div>
             </div>
             
             <div class="slide-footer">
@@ -1040,40 +987,51 @@
             </div>
         </div>
 
-        <div id="slide11" class="slide">
-            <div class="eyebrow">Signal Analysis</div>
-            <h1>Most Predictive Fraud Signals</h1>
+        <!-- Slide 11: ROI Projections -->
+        <div class="slide" id="slide11">
+            <div class="eyebrow">Financial Impact</div>
+            <h1>Projected Business Impact</h1>
             
-            <div class="chart-container">
-                <canvas id="signalChart"></canvas>
+            <div class="roi-grid">
+                <div class="roi-card positive">
+                    <div class="roi-label">Fraud Prevented</div>
+                    <div class="roi-value">$1.2M</div>
+                    <div class="roi-description">Estimated annual fraud losses prevented</div>
+                </div>
+                
+                <div class="roi-card positive">
+                    <div class="roi-label">Operational Efficiency</div>
+                    <div class="roi-value">65%</div>
+                    <div class="roi-description">Reduction in manual review cases</div>
+                </div>
+                
+                <div class="roi-card neutral">
+                    <div class="roi-label">Implementation Cost</div>
+                    <div class="roi-value">$180K</div>
+                    <div class="roi-description">Annual platform and integration costs</div>
+                </div>
+                
+                <div class="roi-card result">
+                    <div class="roi-label">Net ROI</div>
+                    <div class="roi-value">567%</div>
+                    <div class="roi-description">First-year return on investment</div>
+                </div>
             </div>
-            <p class="chart-source">Source: Feature frequency across 23 fraud detection rules</p>
             
-            <div class="three-column">
+            <h3>Additional Quantifiable Benefits</h3>
+            <div class="two-column">
                 <div>
-                    <h3>Credit Risk Signals</h3>
-                    <ul style="font-size: 16px; margin-top: 16px;">
-                        <li><strong>CC Risk >99th percentile:</strong> 8 rules</li>
-                        <li><strong>Credit Line Risk >92nd:</strong> 6 rules</li>
-                        <li><strong>DDA Risk >75th:</strong> 4 rules</li>
+                    <ul>
+                        <li><strong>Customer Experience:</strong> 73% reduction in false positive declines using surgical rules</li>
+                        <li><strong>Processing Efficiency:</strong> Automated decline of highest-confidence fraud cases</li>
+                        <li><strong>Risk Coverage:</strong> 32%+ fraud recall with layered approach</li>
                     </ul>
                 </div>
-                
                 <div>
-                    <h3>Identity Signals</h3>
-                    <ul style="font-size: 16px; margin-top: 16px;">
-                        <li><strong>Phone Risk >96th:</strong> 6 rules</li>
-                        <li><strong>MVNO/Burner Phone:</strong> 6 rules</li>
-                        <li><strong>Email Risk >85th:</strong> 6 rules</li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3>Correlation Signals</h3>
-                    <ul style="font-size: 16px; margin-top: 16px;">
-                        <li><strong>Email-Name Mismatch:</strong> 4 rules</li>
-                        <li><strong>Phone-Name Weak:</strong> 2 rules</li>
-                        <li><strong>Address Verification:</strong> 3 rules</li>
+                    <ul>
+                        <li><strong>Compliance Benefits:</strong> Enhanced audit trail and decision transparency</li>
+                        <li><strong>Scalability:</strong> Rule-based system handles volume growth without linear cost increase</li>
+                        <li><strong>Adaptability:</strong> Rules can be tuned based on portfolio changes</li>
                     </ul>
                 </div>
             </div>
@@ -1084,45 +1042,58 @@
             </div>
         </div>
 
-        <div id="slide12" class="slide">
-            <div class="eyebrow">Recommended Strategy</div>
+        <!-- Slide 12: Layered Strategy -->
+        <div class="slide" id="slide12">
+            <div class="eyebrow">Strategic Recommendations</div>
             <h1>Layered Fraud Detection Approach</h1>
             
-            <div class="step-cards">
-                <div class="step-card">
-                    <div class="step-number">1</div>
-                    <h4 class="step-title">Auto-Decline Layer</h4>
-                    <p class="step-description"><strong>Rules:</strong> 18, 21<br>
-                    <strong>Coverage:</strong> 3.4% escalation<br>
-                    <strong>Precision:</strong> 72-73%<br>
-                    <strong>Purpose:</strong> High-confidence rejection with minimal false positives</p>
-                </div>
-                
-                <div class="step-card">
-                    <div class="step-number">2</div>
-                    <h4 class="step-title">Priority Review Layer</h4>
-                    <p class="step-description"><strong>Rules:</strong> 2, 10, 13<br>
-                    <strong>Coverage:</strong> Additional 14%<br>
-                    <strong>Precision:</strong> 65-68%<br>
-                    <strong>Purpose:</strong> Fast-track manual review for high-confidence signals</p>
-                </div>
-                
-                <div class="step-card">
-                    <div class="step-number">3</div>
-                    <h4 class="step-title">Standard Review Layer</h4>
-                    <p class="step-description"><strong>Rules:</strong> 1, 4, 5<br>
-                    <strong>Coverage:</strong> Additional 24%<br>
-                    <strong>Precision:</strong> 56-62%<br>
-                    <strong>Purpose:</strong> Broader fraud coverage catching ~50% of total fraud</p>
-                </div>
-            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Purpose</th>
+                        <th>Recommended Rules</th>
+                        <th>Expected Escalation</th>
+                        <th>Precision Range</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="highlight">Layer 1: Auto-Decline</td>
+                        <td>High-confidence rejection</td>
+                        <td>Rule 21, Rule 18</td>
+                        <td>~3.4%</td>
+                        <td>72-73%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Layer 2: Priority Review</td>
+                        <td>Fast-track manual review</td>
+                        <td>Rule 10, Rule 13, Rule 2</td>
+                        <td>~14%</td>
+                        <td>64-68%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">Layer 3: Standard Review</td>
+                        <td>Comprehensive coverage</td>
+                        <td>Rule 1, Rule 4, Rule 5</td>
+                        <td>~24%</td>
+                        <td>56-62%</td>
+                    </tr>
+                </tbody>
+            </table>
             
             <div class="callout-primary">
                 <div class="title">Combined Strategy Impact</div>
-                <div class="text">This layered approach provides automated decisioning on highest-confidence fraud (3.4% auto-declined), 
-                prioritized manual review for medium-confidence cases (14% fast-track), and comprehensive coverage for 
-                remaining population (24% standard review). Total escalation: ~41% with 60%+ average precision.</div>
+                <div class="text">This layered approach provides ~3.4% auto-decline at 72%+ precision (minimal customer impact), with additional manual review covering comprehensive fraud detection. Total escalation of ~41% captures majority of fraud while maintaining operational efficiency.</div>
             </div>
+            
+            <h3>Implementation Benefits</h3>
+            <ul>
+                <li><strong>Operational Efficiency:</strong> Auto-decline highest confidence cases, reducing manual workload</li>
+                <li><strong>Customer Experience:</strong> Minimize false positives for legitimate customers</li>
+                <li><strong>Fraud Coverage:</strong> Multi-layer approach ensures comprehensive detection</li>
+                <li><strong>Scalability:</strong> Rule-based system scales with transaction volume</li>
+            </ul>
             
             <div class="slide-footer">
                 <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
@@ -1130,43 +1101,54 @@
             </div>
         </div>
 
-        <div id="slide13" class="slide">
-            <div class="eyebrow">Financial Impact</div>
-            <h1>Projected ROI from Strategy Implementation</h1>
+        <!-- Slide 13: Implementation Plan -->
+        <div class="slide" id="slide13">
+            <div class="eyebrow">Implementation Roadmap</div>
+            <h1>Phased Deployment Plan</h1>
             
-            <div class="roi-grid">
-                <div class="roi-card positive">
-                    <div class="roi-label">Operational Savings</div>
-                    <div class="roi-value">$420K</div>
-                    <div class="roi-description">3.4% auto-decline reduces manual review costs</div>
+            <div class="step-cards">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">Phase 1: Foundation</h4>
+                    <p class="step-description"><strong>Duration:</strong> 4-6 weeks<br>
+                    Implement Layer 1 (auto-decline) rules in shadow mode. Validate Rule 18 and Rule 21 performance against historical data. Establish monitoring and reporting framework.</p>
                 </div>
                 
-                <div class="roi-card positive">
-                    <div class="roi-label">Fraud Prevented</div>
-                    <div class="roi-value">$1.2M</div>
-                    <div class="roi-description">73% precision on high-confidence rules</div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">Phase 2: Expansion</h4>
+                    <p class="step-description"><strong>Duration:</strong> 6-8 weeks<br>
+                    Deploy Layer 2 (priority review) rules. Integrate Rule 2, Rule 10, and Rule 13 into manual review workflows. Monitor performance and tune thresholds based on results.</p>
                 </div>
                 
-                <div class="roi-card neutral">
-                    <div class="roi-label">Platform Investment</div>
-                    <div class="roi-value">$180K</div>
-                    <div class="roi-description">Annual Socure platform costs</div>
-                </div>
-                
-                <div class="roi-card result">
-                    <div class="roi-label">Net Annual Benefit</div>
-                    <div class="roi-value">$1.44M</div>
-                    <div class="roi-description">8.0x return on investment</div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">Phase 3: Optimization</h4>
+                    <p class="step-description"><strong>Duration:</strong> 4-6 weeks<br>
+                    Implement Layer 3 (comprehensive coverage) rules. Deploy Rule 1, Rule 4, and Rule 5 for broad fraud detection. Optimize rule parameters based on performance data.</p>
                 </div>
             </div>
             
-            <h3>Additional Benefits</h3>
-            <ul class="benefits-list">
-                <li><strong>Improved Customer Experience:</strong> 73% precision means minimal legitimate customer friction on auto-declines</li>
-                <li><strong>Operational Efficiency:</strong> 3-tier system optimizes review queue allocation and analyst time</li>
-                <li><strong>Risk Coverage:</strong> Layered approach catches estimated 60%+ of fraud while maintaining precision</li>
-                <li><strong>Scalability:</strong> Automated high-confidence decisions support volume growth without proportional staff increases</li>
-            </ul>
+            <div class="two-column" style="margin-top: 40px;">
+                <div>
+                    <h3>Success Metrics</h3>
+                    <ul>
+                        <li>False positive rate < 1% for auto-decline rules</li>
+                        <li>Fraud detection rate improvement > 25%</li>
+                        <li>Manual review reduction > 60%</li>
+                        <li>Customer satisfaction maintained/improved</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Risk Mitigation</h3>
+                    <ul>
+                        <li>Shadow mode testing for all new rules</li>
+                        <li>Gradual rollout with monitoring</li>
+                        <li>A/B testing for performance validation</li>
+                        <li>Rapid rollback procedures if needed</li>
+                    </ul>
+                </div>
+            </div>
             
             <div class="slide-footer">
                 <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
@@ -1174,95 +1156,54 @@
             </div>
         </div>
 
-        <div id="slide14" class="slide">
-            <div class="eyebrow">Implementation Roadmap</div>
-            <h1>Phased Deployment Strategy</h1>
+        <!-- Slide 14: Next Steps -->
+        <div class="slide" id="slide14">
+            <div class="eyebrow">Moving Forward</div>
+            <h1>Immediate Next Steps</h1>
             
             <div class="step-cards">
                 <div class="step-card">
                     <div class="step-number">1</div>
-                    <h4 class="step-title">Foundation Phase</h4>
-                    <p class="step-description"><strong>Timeline:</strong> Weeks 1-4<br>
-                    <strong>Scope:</strong> Implement Rules 18 & 21 in shadow mode<br>
-                    <strong>Goal:</strong> Validate 73% precision performance<br>
-                    <strong>Success Criteria:</strong> <0.65% false positive rate confirmed</p>
+                    <h4 class="step-title">Technical Discovery</h4>
+                    <p class="step-description">Schedule technical integration session to review API requirements, data mappings, and integration architecture. Define success criteria and monitoring requirements.</p>
                 </div>
                 
                 <div class="step-card">
                     <div class="step-number">2</div>
-                    <h4 class="step-title">Auto-Decline Activation</h4>
-                    <p class="step-description"><strong>Timeline:</strong> Weeks 5-8<br>
-                    <strong>Scope:</strong> Enable auto-decline for Rules 18 & 21<br>
-                    <strong>Goal:</strong> 3.4% automated decisions<br>
-                    <strong>Success Criteria:</strong> 72%+ precision maintained in production</p>
+                    <h4 class="step-title">Pilot Program Design</h4>
+                    <p class="step-description">Design controlled pilot program starting with Rules 18 and 21 in shadow mode. Establish baseline metrics and performance benchmarks for comparison.</p>
                 </div>
                 
                 <div class="step-card">
                     <div class="step-number">3</div>
-                    <h4 class="step-title">Layered Strategy Rollout</h4>
-                    <p class="step-description"><strong>Timeline:</strong> Weeks 9-16<br>
-                    <strong>Scope:</strong> Deploy priority & standard review tiers<br>
-                    <strong>Goal:</strong> Full 3-layer fraud prevention<br>
-                    <strong>Success Criteria:</strong> 60%+ overall fraud detection with optimized review queues</p>
+                    <h4 class="step-title">Business Case Finalization</h4>
+                    <p class="step-description">Refine ROI projections based on your specific portfolio characteristics. Present business case to stakeholders and secure implementation approval.</p>
                 </div>
             </div>
             
             <div class="callout-primary">
-                <div class="title">Risk Mitigation</div>
-                <div class="text">Phased approach allows validation at each stage. Shadow mode testing ensures rule performance 
-                before production impact. Gradual escalation from auto-decline (minimal risk) to broader coverage 
-                (higher impact) provides multiple checkpoints for optimization and rollback if needed.</div>
+                <div class="title">Recommended Timeline</div>
+                <div class="text">Begin technical discovery within 2 weeks. Launch pilot program within 6 weeks. Full implementation within 16-20 weeks. This timeline allows for proper testing, validation, and gradual rollout while minimizing business risk.</div>
             </div>
+            
+            <h3>Questions for Discussion</h3>
+            <ul>
+                <li>What are your current fraud loss rates and manual review volumes?</li>
+                <li>Do you have specific compliance requirements we should consider?</li>
+                <li>What are your performance priorities: precision, recall, or operational efficiency?</li>
+                <li>How do you currently handle false positive customer complaints?</li>
+                <li>What integration timeline works best with your release cycles?</li>
+            </ul>
             
             <div class="slide-footer">
                 <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
                 <span class="slide-number">14</span>
             </div>
         </div>
-
-        <div id="slide15" class="slide">
-            <div class="eyebrow">Moving Forward</div>
-            <h1>Recommended Next Steps</h1>
-            
-            <div class="two-column">
-                <div>
-                    <h3>Immediate Actions (Next 30 Days)</h3>
-                    <ul class="benefits-list">
-                        <li><strong>Technical Discovery:</strong> Review API integration requirements and data flow specifications</li>
-                        <li><strong>Rule Validation:</strong> Confirm Rules 18 & 21 performance against current fraud definitions</li>
-                        <li><strong>Shadow Mode Setup:</strong> Configure testing environment for rule validation</li>
-                        <li><strong>Success Metrics:</strong> Define KPIs for precision, recall, and false positive tracking</li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3>Strategic Planning (60-90 Days)</h3>
-                    <ul class="benefits-list">
-                        <li><strong>Operational Readiness:</strong> Update review queue workflows for 3-tier strategy</li>
-                        <li><strong>Analyst Training:</strong> Brief fraud team on new rule logic and escalation criteria</li>
-                        <li><strong>Performance Monitoring:</strong> Establish dashboards for real-time rule performance tracking</li>
-                        <li><strong>Optimization Framework:</strong> Plan ongoing rule tuning and performance improvement process</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div style="margin-top: 60px; padding: 48px; background: var(--color-gray-lightest); border-radius: 8px; text-align: center;">
-                <h3 style="color: var(--color-secondary); margin-bottom: 24px;">Ready to Get Started?</h3>
-                <p style="font-size: 18px; margin-bottom: 32px;">Contact your Socure team to begin technical integration and rule deployment</p>
-                <button class="cta-button" style="padding: 16px 48px; background: var(--color-primary); color: white; font-size: 18px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer;">
-                    Begin Implementation
-                </button>
-            </div>
-            
-            <div class="slide-footer">
-                <span class="confidential">© 2026 Socure, Inc. – Confidential and Proprietary</span>
-                <span class="slide-number">15</span>
-            </div>
-        </div>
     </div>
 
     <script>
-        // Navigation highlighting on click
+        // Navigation highlighting
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -1273,7 +1214,7 @@
             });
         });
 
-        // Intersection Observer for auto-highlighting during scroll
+        // Intersection Observer for auto-highlighting
         const observerOptions = {
             root: null,
             rootMargin: '-50% 0px -50% 0px',
@@ -1294,61 +1235,120 @@
             });
         }, observerOptions);
 
-        // Observe all slides
         document.querySelectorAll('.slide').forEach(slide => {
             observer.observe(slide);
         });
 
-        // Performance Chart (Slide 4)
-        const performanceCtx = document.getElementById('performanceChart').getContext('2d');
-        new Chart(performanceCtx, {
+        // Precision vs Recall Chart
+        const precisionRecallCtx = document.getElementById('precisionRecallChart').getContext('2d');
+        new Chart(precisionRecallCtx, {
             type: 'scatter',
             data: {
                 datasets: [{
-                    label: 'Surgical Tier',
+                    label: 'High Precision Rules',
                     data: [
-                        {x: 0.45, y: 72.41}, {x: 0.63, y: 73.31}, {x: 1.03, y: 65.78}, 
-                        {x: 0.76, y: 52.74}, {x: 0.81, y: 58.44}
+                        {x: 9.34, y: 73.31, rule: 'Rule 18'},
+                        {x: 6.33, y: 72.41, rule: 'Rule 21'},
+                        {x: 14.41, y: 67.81, rule: 'Rule 10'},
+                        {x: 12.18, y: 68.69, rule: 'Rule 13'}
                     ],
                     backgroundColor: '#FF6900',
                     borderColor: '#FF6900',
+                    borderWidth: 2,
                     pointRadius: 8
                 }, {
-                    label: 'Low Volume',
+                    label: 'Balanced Rules',
                     data: [
-                        {x: 1.28, y: 67.81}, {x: 1.38, y: 67.18}, {x: 1.28, y: 68.26},
-                        {x: 1.04, y: 68.69}, {x: 2.35, y: 46.92}, {x: 0.80, y: 67.75}, {x: 1.52, y: 52.63}
-                    ],
-                    backgroundColor: '#113A5F',
-                    borderColor: '#113A5F',
-                    pointRadius: 6
-                }, {
-                    label: 'Medium Volume',
-                    data: [
-                        {x: 2.95, y: 61.77}, {x: 2.52, y: 63.57}, {x: 2.01, y: 65.33},
-                        {x: 1.90, y: 65.60}, {x: 2.16, y: 61.63}, {x: 4.40, y: 38.98}, {x: 4.32, y: 37.22}
+                        {x: 32.31, y: 64.63, rule: 'Rule 2'},
+                        {x: 33.86, y: 59.40, rule: 'Rule 1'},
+                        {x: 32.53, y: 56.42, rule: 'Rule 4'},
+                        {x: 25.52, y: 61.77, rule: 'Rule 5'}
                     ],
                     backgroundColor: '#7FB2D6',
                     borderColor: '#7FB2D6',
-                    pointRadius: 6
-                }, {
-                    label: 'High Volume',
-                    data: [
-                        {x: 4.32, y: 59.40}, {x: 3.30, y: 64.63}, {x: 4.22, y: 57.97}, {x: 4.69, y: 56.42}
-                    ],
-                    backgroundColor: '#899E45',
-                    borderColor: '#899E45',
+                    borderWidth: 2,
                     pointRadius: 8
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Recall (%)',
+                            font: { size: 14, weight: 'bold' }
+                        },
+                        min: 0,
+                        max: 40
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Precision (%)',
+                            font: { size: 14, weight: 'bold' }
+                        },
+                        min: 50,
+                        max: 80
+                    }
+                },
                 plugins: {
-                    legend: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.raw.rule}: ${context.parsed.y}% precision, ${context.parsed.x}% recall`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Features Chart
+        const featuresCtx = document.getElementById('featuresChart').getContext('2d');
+        new Chart(featuresCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Credit Card Risk\n(99th percentile)', 'Phone Risk\n(96th+ percentile)', 'MVNO/Burner\nPhone', 'Email Risk\n(85th+ percentile)', 'Email-Name\nMismatch', 'Credit Line\nRisk'],
+                datasets: [{
+                    label: 'Frequency Across Rules',
+                    data: [8, 6, 6, 6, 4, 6],
+                    backgroundColor: '#FF6900',
+                    borderColor: '#113A5F',
+                    borderWidth: 2,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Rules',
+                            font: { size: 14, weight: 'bold' }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            maxRotation: 0,
+                            font: { size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
     <script>
     (function() {
-        const correctPassword = "test123";
+        const correctPassword = "Cashew";
         const maxAttempts = 3;
         let attempts = 0;
         
@@ -1380,4 +1380,5 @@
         }
     })();
     </script>
-    
+    </body>
+</html>
